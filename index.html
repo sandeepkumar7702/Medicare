@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediCare | Smart Medicine Tracker</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-mark"><span>✚</span></div>
+      <h1>MediCare</h1><p class="muted">Your personal medicine companion</p>
+      <form id="loginForm">
+        <label>Email address</label><input id="email" type="email" placeholder="you@example.com" required>
+        <label>Password</label><input id="password" type="password" placeholder="Enter any password" minlength="4" required>
+        <button class="primary full" type="submit">Sign in</button>
+      </form>
+      <p class="tiny">Demo sign-in only. This prototype does not create a secure account.</p>
+    </div>
+  </section>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand"><div class="brand-mark small"><span>✚</span></div><b>MediCare</b></div>
+      <nav>
+        <button class="nav-btn active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-btn" data-page="tracker">◷ <span>Expiry Tracker</span></button>
+        <button class="nav-btn" data-page="reports">▤ <span>Medical Reports</span></button>
+        <button class="nav-btn" data-page="analyzer">✧ <span>AI Health Guide</span></button>
+      </nav>
+      <button id="logoutBtn" class="logout">↪ Sign out</button>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><p class="eyebrow">PERSONAL HEALTH SPACE</p><h2 id="pageTitle">Dashboard</h2></div><div class="profile"><span class="avatar">M</span><span id="userEmail">Member</span></div></header>
+
+      <section id="dashboardPage" class="page">
+        <div class="welcome"><div><p class="eyebrow light">WELCOME BACK</p><h1>Take care of your health.</h1><p>Keep your medicines and health documents organised in one place.</p></div><div class="welcome-icon">♡</div></div>
+        <div class="stats">
+          <article class="stat"><span class="stat-icon blue">▣</span><p>Total medicines</p><h2 id="totalCount">0</h2></article>
+          <article class="stat"><span class="stat-icon orange">◷</span><p>Expiring soon</p><h2 id="soonCount">0</h2></article>
+          <article class="stat"><span class="stat-icon green">▤</span><p>Saved reports</p><h2 id="reportCount">0</h2></article>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h3>Medicine overview</h3><p class="muted">Your saved medicine expiry dates</p></div><button class="outline" data-goto="tracker">Manage medicines</button></div><div id="dashboardList" class="empty">No medicines added yet. Add one in Expiry Tracker.</div></div>
+        <div class="notice"><b>Health reminder</b><p>This app helps organise information. It does not replace a doctor, pharmacist, or emergency service.</p></div>
+      </section>
+
+      <section id="trackerPage" class="page hidden">
+        <div class="panel"><h3>Add a medicine</h3><p class="muted">Enter the details printed on the medicine package.</p>
+          <form id="medicineForm" class="form-grid">
+            <div><label>Medicine name</label><input id="medName" required placeholder="e.g. Paracetamol"></div>
+            <div><label>Quantity / pack count</label><input id="medQty" required placeholder="e.g. 10 tablets"></div>
+            <div><label>Expiry date</label><input id="medExpiry" type="date" required></div>
+            <div><label>Notes (optional)</label><input id="medNotes" placeholder="e.g. Keep in a cool, dry place"></div>
+            <button class="primary" type="submit">＋ Add medicine</button>
+          </form>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h3>Your medicine list</h3><p class="muted">Check expiry dates before use; never use expired medicines.</p></div></div><div id="medicineList" class="empty">No medicines saved yet.</div></div>
+      </section>
+
+      <section id="reportsPage" class="page hidden">
+        <div class="panel"><h3>Save medical report details</h3><p class="muted">Add a report title and date. This demo stores details in this browser only.</p>
+          <form id="reportForm" class="form-grid">
+            <div><label>Report title</label><input id="reportName" required placeholder="e.g. Blood test"></div>
+            <div><label>Report date</label><input id="reportDate" type="date" required></div>
+            <div class="wide"><label>Notes (optional)</label><textarea id="reportNotes" placeholder="Add a short note (avoid sensitive details on shared devices)"></textarea></div>
+            <div class="wide"><label>Choose a file (optional)</label><input id="reportFile" type="file" accept=".pdf,.jpg,.jpeg,.png"></div>
+            <p class="tiny wide">Privacy: uploaded files are not sent to a server or securely backed up. This prototype does not retain file contents after refresh. Do not upload highly sensitive reports on a shared device.</p>
+            <button class="primary" type="submit">＋ Save report details</button>
+          </form>
+        </div>
+        <div class="panel"><h3>Saved reports</h3><div id="reportList" class="empty">No reports saved yet.</div></div>
+      </section>
+
+      <section id="analyzerPage" class="page hidden">
+        <div class="panel analyzer"><span class="ai-pill">✧ AI HEALTH GUIDE · DEMO</span><h3>What symptoms are you experiencing?</h3><p class="muted">Describe how you feel to receive general safety guidance.</p>
+          <label>Symptoms</label><textarea id="symptoms" rows="5" placeholder="For example: I have a fever and a sore throat..."></textarea>
+          <button id="analyzeBtn" class="primary">Analyse symptoms</button>
+          <div id="analysisResult" class="result hidden" aria-live="polite"></div>
+        </div>
+        <div class="notice"><b>Important</b><p>This guide cannot diagnose illness or recommend a specific medicine or dose. Ask a parent/guardian and a qualified doctor or pharmacist before taking medicine.</p></div>
+      </section>
+      <footer>© 2026 MediCare · Prototype for educational use</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body></html>
